@@ -1,0 +1,22 @@
+<section class="tarjeta-principal">  
+    <p class="etiqueta">Cambiar estado</p>
+    <hr>
+    <h2>Se modifica solo el estado. Los demás datos se conservan.</h2>  
+    <% if (error) { %>    
+        <p role="alert"><%= error %></p>  
+    <% } %>  
+    <form action="/reservas/<%= id %>/estado" method="post" class="formulario">    
+        <label for="estado">Cambiar estado</label>    
+        <select id="estado" name="estado" required>      
+            <option value="">Elegí una opción</option>      
+            <option value="pendiente" <%= valores.pendiente === "pendiente" ? "selected" : "" %>>Pendiente</option>      
+            <option value="confirmada" <%= valores.confirmada === "confirmada" ? "selected" : "" %>>Confirmada</option>    
+        </select> 
+        <hr>   
+       <div>
+            <button type="submit">Guardar estado</button>
+            <button type="button" onclick="location.href='/reservas/<%= id %>'">Cancelar y volver al detalle</button>
+            <!--<a href="/productos/<%= id %>">Cancelar</a>  -->
+       </div>
+    </form> 
+</section>

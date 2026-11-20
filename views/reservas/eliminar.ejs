@@ -1,0 +1,19 @@
+<section class="tarjeta-principal">  
+    <h1>Confirmar eliminación</h1>  
+    <p class="etiqueta">Vas a eliminar este registro de forma permanente:</p>
+
+    <h2><%= reserva.estudiante %></h2>  
+    <p class="titulo-tercero">Sala: <%= reserva.sala %> · Fecha: <%= reserva.fecha %></p>
+    <p class="titulo-tercero">Turno: <%= reserva.turno %></p>  
+    <p class="titulo-tercero">ID: <%= reserva.id %></p>  
+    <h2 class="titulo-segundo">Esta acción no se puede deshacer desde la aplicación.</h2>  
+    <% if (error) { %>    
+        <p role="alert"><%= error %></p>  
+    <% } %> 
+    <hr>
+    <form action="/reservas/<%= reserva.id %>/eliminar" method="post">    
+        <input type="hidden" name="confirmar" value="si">    
+        <button type="submit">Confirmar eliminación</button>    
+        <a class="boton" href="/reservas/<%= reserva.id %>">Cancelar y conservar</a>  
+    </form> 
+</section>
