@@ -14,6 +14,16 @@ function representarReserva(documento) {
   };
 }
 
+function escaparTexto(texto) {
+  const especiales = "\\^$.*+?()[]{}|";
+  let literal = "";
+  for (const caracter of texto) {
+    if (especiales.includes(caracter)) literal += "\\";
+    literal += caracter;
+  }
+  return literal;
+}
+
 function comprobarId(id) {
   if (!mongoose.isObjectIdOrHexString(id)) {
     const error = new Error("Identificador inválido");
@@ -93,21 +103,24 @@ function crearServicioReservasMongo() {
     return resultado.deletedCount === 1;
   }
 
-  /*async function consultar(sala, orden = "estudiante") {
+  async function buscar(criterios) {
     const filtro = {};
-    if (sala !== undefined) {
-      filtro.sala = sala.trim();
+    if (criterios.q !== "") {
+      filtro.estudiante = { $regex: escaparTexto(criterios.q), $options: "i" };
+    }
+    if (criterios.sala !== "") {
+      filtro.sala = criterios.sala;
     }
     let ordenMongo = { estudiante: 1, _id: 1 };
-    if (orden === "personas-asc") {
+    if (criterios.orden === "personas-asc") {
       ordenMongo = { personas: 1, _id: 1 };
     }
-    if (orden === "personas-desc") {
+    if (criterios.orden === "personas-desc") {
       ordenMongo = { personas: -1, _id: 1 };
     }
     const documentos = await Reserva.find(filtro).sort(ordenMongo).lean();
     return documentos.map(representarReserva);
-  }*/
+  }
 
   async function consultar(sala, orden = "estudiante", pagina = 1, limite = 2) {
     const filtro = {};
@@ -147,6 +160,7 @@ function crearServicioReservasMongo() {
     actualizar,
     eliminar,
     consultar,
+    buscar,
   };
 }
 

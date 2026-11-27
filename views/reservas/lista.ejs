@@ -9,6 +9,29 @@
     </div>
 </div>
 
+<form action="/reservas" method="get" aria-label="Consultar reservas">  
+    <label for="q">Buscar por estudiante</label>  
+    <input id="q" estudiante="q" value="<%= criterios.q %>" maxlength="60">
+
+    <label for="sala">Salas</label>  
+    <input id="sala" name="sala" value="<%= criterios.sala %>" maxlength="80" list="opciones-filtro">  
+    
+    <datalist id="opciones-filtro">    
+        <option value="Sala Norte"></option>    
+        <option value="Sala Sur"></option>
+        <option value="Sala Multimedia"></option>
+    </datalist>  
+    
+    <label for="orden">Ordenar por</label>  
+    <select id="orden" name="orden">    
+        <option value="estudiante" <%= criterios.orden === "estudiante" ? "selected" : "" %>>Estudiante</option>    
+        <option value="personas-asc" <%= criterios.orden === "personas-asc" ? "selected" : "" %>>Cantidad de personas de menor a mayor</option>   
+        <option value="personas-desc" <%= criterios.orden === "personas-desc" ? "selected" : "" %>>Cantidad de personas de mayor a menor</option>  
+    </select>  
+    
+    <button type="submit">Buscar</button>  <a href="/reservas">Limpiar criterios</a> 
+</form>
+
 <% if (reservas.length === 0) { %>
     <div  class="tarjeta-principal">
         <p class="texto-centrado edad-texto">No hay reservas para mostrar.</p>
