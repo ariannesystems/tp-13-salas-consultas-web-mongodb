@@ -1,0 +1,67 @@
+<div>
+    <div class="tarjeta-catalogo">
+        <span class="etiqueta">CATÁLOGO</span>
+        <hr class="linea-separadora">
+  
+    <div class="fila-catalogo">
+        <h1><%= titulo %></h1>
+        <a href="/reservas/nueva" class="boton texto-centrado" >Agregar reservas</a>
+    </div>
+</div>
+<div  class="tarjeta-catalogo">
+    <form action="/reservas" method="get" aria-label="Consultar reservas" class="formulario">  
+        <label for="q">Buscar por estudiante</label>  
+        <input id="q" name="q" value="<%= criterios.q %>" maxlength="60">
+
+        <label for="sala">Salas</label>  
+        <input id="sala" name="sala" value="<%= criterios.sala %>" maxlength="80" list="opciones-filtro">  
+        
+        <datalist id="opciones-filtro">    
+            <option value="Sala Norte"></option>    
+            <option value="Sala Sur"></option>
+            <option value="Sala Multimedia"></option>
+        </datalist>  
+        
+        <label for="orden">Ordenar por</label>  
+        <select id="orden" name="orden">    
+            <option value="estudiante" <%= criterios.orden === "estudiante" ? "selected" : "" %>>Estudiante</option>    
+            <option value="personas-asc" <%= criterios.orden === "personas-asc" ? "selected" : "" %>>Cantidad de personas de menor a mayor</option>   
+            <option value="personas-desc" <%= criterios.orden === "personas-desc" ? "selected" : "" %>>Cantidad de personas de mayor a menor</option>  
+        </select>
+        
+        <button type="submit">Buscar</button>
+        <a class="button" href="/reservas">Limpiar criterios</a>
+
+            <!--<button type="button" onclick="location.href='/reservas/'">Limpiar criterios</button>-->
+            <!--<a href="/reservas/<%= id %>">Cancelar y volver al detalle</a>  -->
+        
+    </form>
+</div>
+<% if (reservas.length === 0) { %>
+    <div  class="tarjeta-principal">
+        <p class="texto-centrado edad-texto">No hay reservas para mostrar.</p>
+    </div>
+<% } else { %>
+
+    <div class="grid-detalle">
+    <% reservas.forEach(reserva => { %>
+        <article class="tarjeta-detalle">
+        <div class="contenedor-foto">
+            <img src="/img/reservas.svg" alt="<%= reserva.estudiante%>">
+        </div>
+        <div class="info-tarjeta">
+            <span class="etiqueta"><%= reserva.estudiante %></span>
+            <h3 class="titulo-segundo">Email: <%= reserva.email %></h3>
+            <p class="titulo-tercero">Sala: <%= reserva.sala %></p>
+            <p class="titulo-tercero">Fecha: <%= reserva.fecha.split("-").reverse().join("/") %></p>
+            <p class="titulo-tercero">Personas: <%= reserva.personas %></p>
+        </div>
+        <div style="margin-top: 20px">
+            <a  href="/reservas/<%= reserva.id %>">Ver detalle</a>
+        </div>
+        </article>
+    <% }); %>
+    </div>
+<% } %>
+
+  
