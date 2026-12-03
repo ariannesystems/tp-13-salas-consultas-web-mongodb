@@ -1,3 +1,4 @@
+const { URLSearchParams } = require("node:url");
 const { leerCriterios } = require("../servicios/criterios-reservas");
 function crearControladorReservas(servicio) {
   const SALAS = ["Sala Norte", "Sala Sur", "Sala Multimedia"];
@@ -6,10 +7,26 @@ function crearControladorReservas(servicio) {
 
   async function listar(req, res) {
     const criterios = leerCriterios(req.query);
-    const reservas = await servicio.buscar(criterios);
-    res.render("reservas/lista", { titulo: "Reservas", reservas, criterios });
-  }
+    const resultado = await servicio.buscar(criterios);
 
+    function enlacePagina(pagina) {
+      const parametros = new URLSearchParams({
+        q: criterios.q,
+        sala: criterios.sala,
+        orden: criterios.orden,
+        limite: String(criterios.limite),
+        pagina: String(pagina),
+      });
+      return `/reservas?${parametros.toString()}`;
+    }
+    res.render("reservas/lista", {
+      titulo: "Reservas",
+      reservas: resultado.datos,
+      criterios,
+      resultado,
+      enlacePagina,
+    });
+  }
   async function consultarApi(req, res) {
     const criterios = leerCriterios(req.query);
     const resultado = await servicio.buscar(criterios);
@@ -225,7 +242,7 @@ function crearControladorReservas(servicio) {
   }
 
   async function listarApi(req, res) {
-    const permitidos = ["sala", "orden", "pagina", "limite"];
+    const permitidos = ["sala", "orden"];
     for (const campo of Object.keys(req.query)) {
       if (!permitidos.includes(campo)) {
         return res.status(400).json({ error: "Parámetro no permitido." });
@@ -251,38 +268,7 @@ function crearControladorReservas(servicio) {
       }
     }
 
-    let pagina = 1;
-    if (req.query.pagina !== undefined) {
-      if (typeof req.query.pagina !== "string") {
-        return res
-          .status(400)
-          .json({ error: "Enviá un solo valor de página." });
-      }
-
-      pagina = Number(req.query.pagina);
-      if (!Number.isInteger(pagina) || pagina < 1 || pagina > 1000) {
-        return res
-          .status(400)
-          .json({ error: "Página fuera de rango permitido" });
-      }
-    }
-
-    let limite = 2;
-    if (req.query.limite !== undefined) {
-      if (typeof req.query.limite !== "string") {
-        return res
-          .status(400)
-          .json({ error: "Enviá un solo valor de límite." });
-      }
-
-      limite = Number(req.query.limite);
-      if (!Number.isInteger(limite) || limite < 1 || limite > 20) {
-        return res
-          .status(400)
-          .json({ error: "Límite fuera de rango permitido" });
-      }
-    }
-    const resultado = await servicio.consultar(sala, orden, pagina, limite);
+    const resultado = await servicio.consultar(sala, orden);
     res.json(resultado);
   }
 

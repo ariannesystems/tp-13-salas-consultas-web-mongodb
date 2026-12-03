@@ -1,5 +1,5 @@
 function leerCriterios(query) {
-  const permitidos = ["q", "sala", "orden"];
+  const permitidos = ["q", "sala", "orden", "pagina", "limite"];
   for (const campo of Object.keys(query)) {
     if (!permitidos.includes(campo)) {
       const error = new Error("Parámetro no permitido.");
@@ -25,6 +25,27 @@ function leerCriterios(query) {
     error.codigo = "ENTRADA_INVALIDA";
     throw error;
   }
-  return { q, sala, orden };
+
+  let pagina = 1;
+  if (query.pagina !== undefined) {
+    pagina = Number(query.pagina);
+    if (!Number.isInteger(pagina) || pagina < 1 || pagina > 1000) {
+      const error = new Error("Página fuera de rango.");
+      error.codigo = "ENTRADA_INVALIDA";
+      throw error;
+    }
+  }
+
+  let limite = 2;
+  if (query.limite !== undefined) {
+    limite = Number(query.limite);
+    if (!Number.isInteger(limite) || limite < 1 || limite > 20) {
+      const error = new Error("Límite fuera de rango.");
+      error.codigo = "ENTRADA_INVALIDA";
+      throw error;
+    }
+  }
+
+  return { q, sala, orden, pagina, limite };
 }
 module.exports = { leerCriterios };
