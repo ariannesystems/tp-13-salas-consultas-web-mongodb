@@ -30,7 +30,7 @@ function validarReservas(req, res, next) {
     !salasPermitidas.includes(sala) ||
     !fecha ||
     !turnos.includes(turno) ||
-    !Number.isFinite(personas) ||
+    !Number.isInteger(personas) ||
     personas < 1 ||
     personas > 6
   ) {

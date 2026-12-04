@@ -34,6 +34,16 @@ function crearManejadorErrores({ vistaFormulario, tituloFormulario }) {
       });
     }
 
+    //Corregido-> Cambio de estado. Va ANTES de la rama de alta.
+    if (esValidacion && req.method === "POST" && res.locals.formularioParcial) {
+      return res.status(400).render("reservas/estado", {
+        titulo: "Cambiar estado",
+        error: mensaje,
+        id: res.locals.formularioParcial.id,
+        valores: res.locals.formularioParcial.valores,
+      });
+    }
+
     if (esValidacion && req.method === "POST") {
       return res.status(400).render(vistaFormulario, {
         titulo: tituloFormulario,
@@ -44,6 +54,7 @@ function crearManejadorErrores({ vistaFormulario, tituloFormulario }) {
     return res.status(estado).render("no-encontrado", {
       titulo: esEntrada ? "Solicitud inválida" : "Error del servicio",
       mensaje,
+      codigo: estado, // NUEVO: la vista deja de rotular todo como 404
     });
   };
 }
