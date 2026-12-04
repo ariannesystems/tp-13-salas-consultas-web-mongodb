@@ -1,22 +1,39 @@
-<section class="tarjeta-principal">  
-    <p class="etiqueta">Cambiar estado</p>
-    <hr>
-    <h2>Se modifica solo el estado. Los demás datos se conservan.</h2>  
-    <% if (error) { %>    
-        <p role="alert"><%= error %></p>  
-    <% } %>  
-    <form action="/reservas/<%= id %>/estado" method="post" class="formulario">    
-        <label for="estado">Cambiar estado</label>    
-        <select id="estado" name="estado" required>      
-            <option value="">Elegí una opción</option>      
-            <option value="pendiente" <%= valores.pendiente === "pendiente" ? "selected" : "" %>>Pendiente</option>      
-            <option value="confirmada" <%= valores.confirmada === "confirmada" ? "selected" : "" %>>Confirmada</option>    
-        </select> 
-        <hr>   
-       <div>
-            <button type="submit">Guardar estado</button>
-            <button type="button" onclick="location.href='/reservas/<%= id %>'">Cancelar y volver al detalle</button>
-            <!--<a href="/productos/<%= id %>">Cancelar</a>  -->
-       </div>
-    </form> 
+<section class="contenedor-principal contenedor-principal--angosto">
+
+    <!-- 1. Encabezado -->
+    <header class="contenedor-principal__encabezado">
+        <h1 class="contenedor-principal__titulo">Cambiar estado</h1>
+    </header>
+
+    <hr class="separador separador--acento">
+
+    <!-- 2. Contenido -->
+    <div class="contenedor-principal__contenido">
+
+        <% if (error) { %>
+            <p class="mensaje-error" role="alert"><%= error %></p>
+        <% } %>
+
+        <p>Se modifica solo el estado. Los demás datos se conservan.</p>
+
+        <form id="formulario-estado" class="formulario" action="/reservas/<%= id %>/estado" method="post">
+            <div class="campo">
+                <label for="estado">Estado</label>
+                <select id="estado" name="estado" required>
+                    <option value="" <%= !["pendiente", "confirmada"].includes(valores.estado) ? "selected" : "" %>>Elegí una opción</option>
+                    <option value="pendiente" <%= valores.estado === "pendiente" ? "selected" : "" %>>Pendiente</option>
+                    <option value="confirmada" <%= valores.estado === "confirmada" ? "selected" : "" %>>Confirmada</option>
+                </select>
+            </div>
+        </form>
+    </div>
+
+    <hr class="separador">
+
+    <!-- 3. Controles -->
+    <div class="contenedor-principal__controles">
+        <button class="boton" type="submit" form="formulario-estado">Guardar estado</button>
+        <a class="boton boton--claro" href="/reservas/<%= id %>">Cancelar y volver al detalle</a>
+    </div>
+
 </section>
